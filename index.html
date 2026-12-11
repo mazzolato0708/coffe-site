@@ -308,8 +308,8 @@
         <!-- ТВОЙ ЛИЧНЫЙ БЛОК -->
         <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border);">
           <h3 style="color: var(--accent); font-size: 16px; margin-bottom: 8px;">Об основателе — Вячеслав</h3>
-          <p>
-            Привет! Меня зовут Вячеслав, я основатель кофейни ROAST.LAB. Увлекаюсь спешелти-кофе с [укажи год, например: 2022] года, сам подбираю зерно для нашего меню и тестирую рецепты заваривания. Моя главная цель — сделать так, чтобы каждая чашка здесь была стабильно вкусной, а атмосфера помогала отдохнуть от городского ритма.
+          <p>но вкусн
+            Привет! Меня зовут Вячеслав, я основатель кофейни ROAST.LAB. Увлекаюсь спешелти-кофе с 23 года, сам подбираю зерно для нашего меню и тестирую рецепты заваривания. Моя главная цель — сделать так, чтобы каждая чашка здесь была стабильой, а атмосфера помогала отдохнуть от городского ритма.
           </p>
         </div>
       </div>
@@ -342,3 +342,85 @@
         <form class="contact-form" id="feedbackForm" novalidate>
           <div class="form-group">
             <label for="name">Ваше имя</label>
+            <input type="text" id="name" name="name" placeholder="Например, Иван" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Ваш Email</label>
+            <input type="email" id="email" name="email" placeholder="name@example.ru" required>
+          </div>
+          <div class="form-group">
+            <label for="message">Сообщение</label>
+            <textarea id="message" name="message" rows="4" placeholder="Ваш вопрос или бронь столика..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Отправить сообщение</button>
+          <div class="form-status" id="formStatus"></div>
+        </form>
+
+        <div class="info-box">
+          <div>
+            <h3>Адрес и часы работы</h3>
+            <p>Санкт-Петербург, ул. Примерная, 15</p>
+            <p>Пн–Пт: 08:00 — 21:00</p>
+            <p>Сб–Вс: 09:00 — 22:00</p>
+          </div>
+          <div>
+            <h3>Контакты Вячеслава</h3>
+            <a href="tel:+79114763502">+7 (911) 476-35-02</a>
+            <a href="mailto:viacheslav.fk@gmail.com">viacheslav.fk@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 ROAST.LAB • Вячеслав</div>
+
+      <div class="footer-contacts">
+        <a href="tel:+79114763502">+7 (911) 476-35-02</a>
+        <a href="mailto:viacheslav.fk@gmail.com">viacheslav.fk@gmail.com</a>
+      </div>
+
+      <div class="social-links">
+        <a href="https://t.me" target="_blank" aria-label="Telegram" title="Telegram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 2L11 13"/>
+            <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+          </svg>
+        </a>
+        <a href="https://vk.com" target="_blank" aria-label="ВКонтакте" title="ВКонтакте">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7c.5 5 3.5 10 9 10h1v-3.5c2 .2 3.5 1.5 4.2 3.5H21c-.8-3-2.8-4.7-4.5-5.5 1.7-1 3.3-2.5 4-4.5h-3.3c-.7 1.8-2.2 3.3-4.2 3.5V7H9.5v6.2C7.2 12.8 5.8 10.2 5.5 7H3z"/>
+          </svg>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const status = document.getElementById('formStatus');
+
+      if (!name || !message) {
+        status.style.color = 'var(--error)';
+        status.textContent = 'Заполните имя и текст сообщения.';
+        return;
+      }
+
+      if (!email.includes('@') || email.indexOf('@') === 0 || email.indexOf('@') === email.length - 1) {
+        status.style.color = 'var(--error)';
+        status.textContent = 'Введите корректный Email с символом @.';
+        return;
+      }
+
+      status.style.color = 'var(--success)';
+      status.textContent = 'Спасибо, ' + name + '! Сообщение успешно отправлено.';
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
