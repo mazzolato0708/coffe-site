@@ -5,54 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ROAST.LAB — Спешелти кофейня</title>
   <style>
-    :root {
-      --bg: #0f0e0d;
-      --surface: #181615;
-      --text: #f3efe9;
-      --muted: #9e958c;
-      --accent: #d4a373;
-      --accent-hover: #e2b485;
-      --border: #2a2623;
-      --error: #ef4444;
-      --success: #22c55e;
-    }
+    :root { --bg: #0f0e0d; --surface: #181615; --text: #f3efe9; --muted: #9e958c; --accent: #d4a373; --border: #2a2623; --error: #ef4444; --success: #22c55e; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.6; padding: 24px 16px;
-    }
+    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 24px 16px; }
     .container { max-width: 840px; margin: 0 auto; }
-    header {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
-      gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 40px;
-    }
-    .logo {
-      display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700;
-      letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); text-decoration: none;
-    }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 40px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); text-decoration: none; }
     .logo span { color: var(--accent); }
     nav { display: flex; gap: 18px; flex-wrap: wrap; }
     nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
     nav a:hover { color: var(--accent); }
-    .hero {
-      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center;
-      padding-bottom: 48px; border-bottom: 1px solid var(--border); margin-bottom: 48px;
-    }
+    .hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center; padding-bottom: 48px; border-bottom: 1px solid var(--border); margin-bottom: 48px; }
     .tag { display: inline-block; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
-    h1 { font-size: clamp(28px, 4.5vw, 40px); font-weight: 600; line-height: 1.15; margin-bottom: 16px; }
+    h1 { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.15; margin-bottom: 16px; }
     .hero p { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
     .hero-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); display: block; }
     .btn-group { display: flex; gap: 12px; flex-wrap: wrap; }
     .btn { display: inline-block; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600; cursor: pointer; border: none; }
     .btn-primary { background: var(--accent); color: #12100e; }
-    .btn-primary:hover { background: var(--accent-hover); }
     .btn-outline { border: 1px solid var(--border); color: var(--text); background: transparent; }
     section { margin-bottom: 52px; }
-    h2 { font-size: 24px; font-weight: 600; margin-bottom: 18px; }
-    .about-text, .contact-form, .info-box {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px;
-    }
+    h2 { font-size: 24px; margin-bottom: 18px; }
+    .about-text, .contact-form, .info-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
     .about-text { color: var(--muted); font-size: 15px; }
     .about-text p + p { margin-top: 12px; }
     .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -62,49 +37,28 @@
     .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
     .form-group { margin-bottom: 16px; }
     .form-group label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-    .form-group input, .form-group textarea {
-      width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
-      padding: 11px 14px; color: var(--text); font-family: inherit; font-size: 14px; outline: none;
-    }
-    .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); }
+    .form-group input, .form-group textarea { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 11px 14px; color: var(--text); font-family: inherit; font-size: 14px; outline: none; }
     .form-status { margin-top: 12px; font-size: 13px; min-height: 20px; }
     .info-box { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
     .info-box h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 10px; }
     .info-box p, .info-box a { font-size: 15px; color: var(--text); text-decoration: none; margin-bottom: 8px; display: block; }
-    .info-box a:hover { color: var(--accent); }
-    footer {
-      border-top: 1px solid var(--border); padding-top: 28px; display: flex; justify-content: space-between;
-      align-items: center; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--muted);
-    }
+    .info-box a:hover, .footer-contacts a:hover { color: var(--accent); }
+    footer { border-top: 1px solid var(--border); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--muted); }
     .footer-contacts { display: flex; gap: 18px; flex-wrap: wrap; }
     .footer-contacts a { color: var(--text); text-decoration: none; }
-    .footer-contacts a:hover { color: var(--accent); }
     .social-links { display: flex; gap: 12px; }
-    .social-links a {
-      display: flex; align-items: center; justify-content: center; width: 36px; height: 36px;
-      border-radius: 8px; background: var(--surface); border: 1px solid var(--border); color: var(--text);
-    }
-    .social-links a:hover { border-color: var(--accent); color: var(--accent); }
-    @media (max-width: 720px) {
-      .hero, .contact-wrapper, .gallery-grid { grid-template-columns: 1fr; }
-      .hero-photo { max-height: 340px; }
-    }
+    .social-links a { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+    @media (max-width: 720px) { .hero, .contact-wrapper, .gallery-grid { grid-template-columns: 1fr; } .hero-photo { max-height: 340px; } }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <a href="#home" class="logo">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d4a373" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
-          <line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/>
-        </svg>
-        ROAST<span>.</span>LAB
-      </a>
+      <a href="#home" class="logo">ROAST<span>.</span>LAB</a>
       <nav>
         <a href="#home">Главная</a>
         <a href="#about">О нас</a>
-        <a href="menu.html">Меню</a>
+        <a href="./menu.html">Меню</a>
         <a href="#gallery">Галерея</a>
         <a href="#contacts">Контакты</a>
       </nav>
@@ -116,23 +70,20 @@
         <h1>Честный кофе, спокойная атмосфера и свежая выпечка</h1>
         <p>Мы открыли ROAST.LAB в Петербурге для тех, кто ценит чистый вкус зерна без лишнего сиропа и суеты. Каждое утро настраиваем помол под свежую обжарку и печём круассаны.</p>
         <div class="btn-group">
-          <a href="menu.html" class="btn btn-primary">Открыть меню</a>
+          <a href="./menu.html" class="btn btn-primary">Открыть меню</a>
           <a href="#contacts" class="btn btn-outline">Контакты</a>
         </div>
       </div>
-      <div>
-        <img src="my-photo.jpg" alt="Оригинальное фото кофейни ROAST.LAB" class="hero-photo">
-      </div>
+      <div><img src="./my-photo.jpg" alt="Кофейня ROAST.LAB" class="hero-photo"></div>
     </section>
 
     <section id="about">
       <h2>О нашей кофейне</h2>
       <div class="about-text">
-        <p>История ROAST.LAB началась с простой идеи: создать в Санкт-Петербурге камерное пространство, где одинаково комфортно взять утренний фильтр-кофе с собой и провести пару часов за работой в тишине. Мы внимательно следим за температурой воды и свежестью обжарки каждого лота.</p>
-        <p>Мы работаем с локальными обжарщиками и каждую неделю обновляем карту сортов. Все десерты и слоёная выпечка готовятся небольшими партиями каждое утро на натуральном сливочном масле.</p>
-        <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border);">
-          <h3 style="color: var(--accent); font-size: 16px; margin-bottom: 8px;">Об основателе — Вячеслав</h3>
-          <p>Привет! Меня зовут Вячеслав, я основатель кофейни ROAST.LAB. Увлекаюсь спешелти-кофе, сам подбираю зерно для нашего меню и тестирую рецепты заваривания, чтобы каждая чашка была стабильно вкусной.</p>
+        <p>История ROAST.LAB началась с простой идеи: создать в Санкт-Петербурге камерное пространство, где одинаково комфортно взять утренний фильтр-кофе с собой и провести пару часов за работой в тишине.</p>
+        <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);">
+          <h3 style="color: var(--accent); font-size: 16px; margin-bottom: 6px;">Об основателе — Вячеслав</h3>
+          <p>Привет! Меня зовут Вячеслав, я основатель кофейни ROAST.LAB. Увлекаюсь спешелти-кофе, сам подбираю зерно для нашего меню и тестирую рецепты заваривания.</p>
         </div>
       </div>
     </section>
@@ -140,18 +91,9 @@
     <section id="gallery">
       <h2>Галерея кофейни</h2>
       <div class="gallery-grid">
-        <div class="gallery-item">
-          <img src="photo1.jpg" alt="Флэт уайт с латте-артом">
-          <div class="gallery-caption">Классический флэт уайт на зерне свежей обжарки</div>
-        </div>
-        <div class="gallery-item">
-          <img src="photo2.jpg" alt="Заваривание фильтр-кофе">
-          <div class="gallery-caption">Фильтр-кофе и ручное заваривание в воронке V60</div>
-        </div>
-        <div class="gallery-item">
-          <img src="photo3.jpg" alt="Свежая выпечка">
-          <div class="gallery-caption">Утренняя выпечка и миндальные круассаны</div>
-        </div>
+        <div class="gallery-item"><img src="./photo1.jpg" alt="Флэт уайт"><div class="gallery-caption">Классический флэт уайт на зерне свежей обжарки</div></div>
+        <div class="gallery-item"><img src="./photo2.jpg" alt="Фильтр-кофе"><div class="gallery-caption">Фильтр-кофе и ручное заваривание в воронке V60</div></div>
+        <div class="gallery-item"><img src="./photo3.jpg" alt="Выпечка"><div class="gallery-caption">Утренняя выпечка и миндальные круассаны</div></div>
       </div>
     </section>
 
@@ -159,28 +101,17 @@
       <h2>Обратная связь и контакты</h2>
       <div class="contact-wrapper">
         <form class="contact-form" id="feedbackForm" novalidate>
-          <div class="form-group">
-            <label for="name">Ваше имя</label>
-            <input type="text" id="name" name="name" placeholder="Например, Иван" required>
-          </div>
-          <div class="form-group">
-            <label for="email">Ваш Email</label>
-            <input type="email" id="email" name="email" placeholder="name@example.ru" required>
-          </div>
-          <div class="form-group">
-            <label for="message">Сообщение</label>
-            <textarea id="message" name="message" rows="4" placeholder="Ваш вопрос или бронь столика..." required></textarea>
-          </div>
+          <div class="form-group"><label for="name">Ваше имя</label><input type="text" id="name" required></div>
+          <div class="form-group"><label for="email">Ваш Email</label><input type="email" id="email" required></div>
+          <div class="form-group"><label for="message">Сообщение</label><textarea id="message" rows="3" required></textarea></div>
           <button type="submit" class="btn btn-primary">Отправить сообщение</button>
           <div class="form-status" id="formStatus"></div>
         </form>
-
         <div class="info-box">
           <div>
             <h3>Адрес и часы работы</h3>
             <p>Санкт-Петербург, ул. Примерная, 15</p>
-            <p>Пн–Пт: 08:00 — 21:00</p>
-            <p>Сб–Вс: 09:00 — 22:00</p>
+            <p>Пн–Пт: 08:00 — 21:00 | Сб–Вс: 09:00 — 22:00</p>
           </div>
           <div>
             <h3>Контакты Вячеслава</h3>
@@ -192,7 +123,25 @@
     </section>
 
     <footer>
-
-
-    <footer>
       <div>© 2026 ROAST.LAB • Вячеслав</div>
+      <div class="footer-contacts">
+        <a href="tel:+79114763502">+7 (911) 476-35-02</a>
+        <a href="mailto:viacheslav.fk@gmail.com">viacheslav.fk@gmail.com</a>
+      </div>
+      <div class="social-links">
+        <a href="https://t.me" target="_blank" title="Telegram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg></a>
+        <a href="https://vk.com" target="_blank" title="ВКонтакте"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7c.5 5 3.5 10 9 10h1v-3.5c2 .2 3.5 1.5 4.2 3.5H21c-.8-3-2.8-4.7-4.5-5.5 1.7-1 3.3-2.5 4-4.5h-3.3c-.7 1.8-2.2 3.3-4.2 3.5V7H9.5v6.2C7.2 12.8 5.8 10.2 5.5 7H3z"/></svg></a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const status = document.getElementById('formStatus');
+      if (!name || !message) { status.style.color = 'var(--error)'; status.textContent = 'Заполните имя и сообщение.'; return; }
+      if (!email.includes('@') || email.indexOf('@') === 0 || email.indexOf('@') === email.length - 1) { status.style.color = 'var(--error)'; status.textContent = 'Введите корректный Email с символом @.'; return; }
+
