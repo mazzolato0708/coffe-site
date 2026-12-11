@@ -32,8 +32,8 @@
       letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); text-decoration: none;
     }
     .logo span { color: var(--accent); }
-    nav { display: flex; gap: 20px; flex-wrap: wrap; }
-    nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
     nav a:hover { color: var(--accent); }
     .hero {
       display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center;
@@ -44,10 +44,11 @@
     .hero p { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
     .hero-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); display: block; }
     .btn-group { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn { display: inline-block; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600; cursor: pointer; border: none; }
+    .btn { display: inline-block; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600; cursor: pointer; border: none; transition: 0.2s; }
     .btn-primary { background: var(--accent); color: #12100e; }
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-outline { border: 1px solid var(--border); color: var(--text); background: transparent; }
+    .btn-outline:hover { background: var(--surface); }
     section { margin-bottom: 52px; }
     h2 { font-size: 24px; font-weight: 600; margin-bottom: 18px; }
     .about-text, .contact-form, .info-box {
@@ -55,10 +56,27 @@
     }
     .about-text { color: var(--muted); font-size: 15px; }
     .about-text p + p { margin-top: 12px; }
+
+    /* Стили раздела Меню */
+    .menu-list {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 6px 24px;
+    }
+    .menu-item {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 16px 0; border-bottom: 1px solid var(--border); gap: 16px;
+    }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-info h3 { font-size: 16px; font-weight: 500; margin-bottom: 4px; color: var(--text); }
+    .menu-info p { font-size: 13px; color: var(--muted); }
+    .price { font-weight: 600; color: var(--accent); white-space: nowrap; font-size: 15px; }
+
+    /* Галерея */
     .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .gallery-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
     .gallery-item img { width: 100%; height: 200px; object-fit: cover; display: block; background: #211e1c; }
     .gallery-caption { padding: 12px 14px; font-size: 13px; color: var(--muted); }
+
+    /* Контакты и форма */
     .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
     .form-group { margin-bottom: 16px; }
     .form-group label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
@@ -72,6 +90,8 @@
     .info-box h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 10px; }
     .info-box p, .info-box a { font-size: 15px; color: var(--text); text-decoration: none; margin-bottom: 8px; display: block; }
     .info-box a:hover { color: var(--accent); }
+
+    /* Подвал */
     footer {
       border-top: 1px solid var(--border); padding-top: 28px; display: flex; justify-content: space-between;
       align-items: center; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--muted);
@@ -85,6 +105,7 @@
       border-radius: 8px; background: var(--surface); border: 1px solid var(--border); color: var(--text);
     }
     .social-links a:hover { border-color: var(--accent); color: var(--accent); }
+
     @media (max-width: 720px) {
       .hero, .contact-wrapper, .gallery-grid { grid-template-columns: 1fr; }
       .hero-photo { max-height: 340px; }
@@ -104,6 +125,7 @@
       <nav>
         <a href="#home">Главная</a>
         <a href="#about">О нас</a>
+        <a href="#menu">Меню</a>
         <a href="#gallery">Галерея</a>
         <a href="#contacts">Контакты</a>
       </nav>
@@ -115,8 +137,8 @@
         <h1>Честный кофе, спокойная атмосфера и свежая выпечка</h1>
         <p>Мы открыли ROAST.LAB в Петербурге для тех, кто ценит чистый вкус зерна без лишнего сиропа и суеты. Каждое утро настраиваем помол под свежую обжарку и печём круассаны.</p>
         <div class="btn-group">
-          <a href="#contacts" class="btn btn-primary">Связаться с нами</a>
-          <a href="#gallery" class="btn btn-outline">Галерея кофейни</a>
+          <a href="#menu" class="btn btn-primary">Смотреть меню</a>
+          <a href="#contacts" class="btn btn-outline">Контакты</a>
         </div>
       </div>
       <div>
@@ -136,59 +158,44 @@
       </div>
     </section>
 
-    <section id="gallery">
-      <h2>Галерея кофейни</h2>
-      <div class="gallery-grid">
-        <div class="gallery-item">
-          <img src="photo1.jpg" alt="Флэт уайт с латте-артом">
-          <div class="gallery-caption">Классический флэт уайт на зерне свежей обжарки</div>
+    <!-- Новая вкладка / раздел Меню -->
+    <section id="menu">
+      <h2>Меню кофейни</h2>
+      <div class="menu-list">
+        <div class="menu-item">
+          <div class="menu-info">
+            <h3>Фильтр-кофе (V60 / Батч-брю)</h3>
+            <p>Эфиопия Гуджи • ноты бергамота, персика и чёрного чая • 250 мл</p>
+          </div>
+          <div class="price">240 ₽</div>
         </div>
-        <div class="gallery-item">
-          <img src="photo2.jpg" alt="Заваривание фильтр-кофе">
-          <div class="gallery-caption">Фильтр-кофе и ручное заваривание в воронке V60</div>
+        <div class="menu-item">
+          <div class="menu-info">
+            <h3>Флэт Уайт</h3>
+            <p>Двойной эспрессо на Бразилии Серрадо с шелковистой молочной пеной • 200 мл</p>
+          </div>
+          <div class="price">290 ₽</div>
         </div>
-        <div class="gallery-item">
-          <img src="photo3.jpg" alt="Свежая выпечка">
-          <div class="gallery-caption">Утренняя выпечка и миндальные круассаны</div>
+        <div class="menu-item">
+          <div class="menu-info">
+            <h3>Раф Солёная карамель</h3>
+            <p>Сливки, эспрессо и домашняя карамель с морской солью • 300 мл</p>
+          </div>
+          <div class="price">360 ₽</div>
         </div>
-      </div>
-    </section>
+        <div class="menu-item">
+          <div class="menu-info">
+            <h3>Матча-латте</h3>
+            <p>Японский чай матча на классическом или растительном молоке • 300 мл</p>
+          </div>
+          <div class="price">340 ₽</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-info">
+            <h3>Миндальный круассан</h3>
+            <p>Слоёное тесто на сливочном масле с миндальным кремом франжипан</p>
+          </div>
 
-    <section id="contacts">
-      <h2>Обратная связь и контакты</h2>
-      <div class="contact-wrapper">
-        <form class="contact-form" id="feedbackForm" novalidate>
-          <div class="form-group">
-            <label for="name">Ваше имя</label>
-            <input type="text" id="name" name="name" placeholder="Например, Иван" required>
-          </div>
-          <div class="form-group">
-            <label for="email">Ваш Email</label>
-            <input type="email" id="email" name="email" placeholder="name@example.ru" required>
-          </div>
-          <div class="form-group">
-            <label for="message">Сообщение</label>
-            <textarea id="message" name="message" rows="4" placeholder="Ваш вопрос или бронь столика..." required></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary">Отправить сообщение</button>
-          <div class="form-status" id="formStatus"></div>
-        </form>
-
-        <div class="info-box">
-          <div>
-            <h3>Адрес и часы работы</h3>
-            <p>Санкт-Петербург, ул. Примерная, 15</p>
-            <p>Пн–Пт: 08:00 — 21:00</p>
-            <p>Сб–Вс: 09:00 — 22:00</p>
-          </div>
-          <div>
-            <h3>Контакты Вячеслава</h3>
-            <a href="tel:+79114763502">+7 (911) 476-35-02</a>
-            <a href="mailto:viacheslav.fk@gmail.com">viacheslav.fk@gmail.com</a>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <footer>
       <div>© 2026 ROAST.LAB • Вячеслав</div>
